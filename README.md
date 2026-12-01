@@ -27,5 +27,3 @@ Aplicación web de comercio electrónico desarrollada con React y Vite para la r
 
 1. Clonar el repositorio:
    ```bash
-   git clone [https://github.com/CriminalMambos/tripwise-react.git](https://github.com/CriminalMambos/tripwise-react.git)
-   cd tripwise-react
