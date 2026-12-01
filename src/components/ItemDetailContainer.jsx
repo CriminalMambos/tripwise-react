@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { getProductById } from '../mock/asyncMock';
+import { getProductById } from '../firebase/services';
 import ItemDetail from './ItemDetail';
 
 function ItemDetailContainer() {
@@ -10,26 +10,36 @@ function ItemDetailContainer() {
   const { itemId } = useParams();
 
   useEffect(() => {
-    setLoading(true);
-    setError(null);
-
-    getProductById(itemId)
-      .then((response) => {
+    const fetchProduct = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await getProductById(itemId);
         setProduct(response);
-      })
-      .catch((err) => {
-        setError(err);
-      })
-      .finally(() => {
+      } catch (err) {
+        console.error('Error al cargar el detalle del producto:', err);
+        setError(err.message || 'No pudimos cargar el detalle de este producto.');
+      } finally {
         setLoading(false);
-      });
+      }
+    };
+
+    if (itemId) {
+      fetchProduct();
+    }
   }, [itemId]);
+
+  if (loading) {
+    return <p className="loading-text">Cargando detalles del viaje...</p>;
+  }
+
+  if (error) {
+    return <p className="error-text">{error}</p>;
+  }
 
   return (
     <section className="item-detail-container">
-      {loading && <p className="loading-text">Cargando detalle del viaje...</p>}
-      {error && <p className="error-text">{error}</p>}
-      {!loading && !error && product && <ItemDetail {...product} />}
+      {product && <ItemDetail {...product} />}
     </section>
   );
 }

@@ -1,27 +1,9 @@
-import { useContext, useState } from 'react';
+import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { CartContext } from '../context/CartContext';
 
 function Cart() {
   const { cart, removeItem, clear, totalPrice } = useContext(CartContext);
-  const [orderConfirmed, setOrderConfirmed] = useState(false);
-
-  const handleCheckout = () => {
-    setOrderConfirmed(true);
-    clear();
-  };
-
-  if (orderConfirmed) {
-    return (
-      <section className="cart-container empty-cart">
-        <h2>¡Reserva confirmada en TripWise!</h2>
-        <p>Gracias por elegirnos. En breve recibirás los detalles de tu viaje por correo.</p>
-        <Link to="/" className="item-btn">
-          Volver al catálogo
-        </Link>
-      </section>
-    );
-  }
 
   if (cart.length === 0) {
     return (
@@ -64,9 +46,9 @@ function Cart() {
           <button className="clear-btn" onClick={clear}>
             Vaciar carrito
           </button>
-          <button className="item-btn" onClick={handleCheckout}>
+          <Link to="/checkout" className="item-btn">
             Finalizar compra
-          </button>
+          </Link>
         </div>
       </div>
     </section>
